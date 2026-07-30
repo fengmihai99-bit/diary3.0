@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Little Dusk</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+
+    margin:0;
+    min-height:100vh;
+
+    color:white;
+
+    font-family:
+    "Noto Serif SC",
+    "Microsoft YaHei",
+    serif;
+
+    transition:2s;
+
+    background:
+    linear-gradient(
+        160deg,
+        #ffd77a,
+        #d889a8,
+        #66558d
+    );
+
+    overflow-x:hidden;
+}
+
+
+/* 星空 */
+
+.star{
+
+    position:fixed;
+
+    width:3px;
+    height:3px;
+
+    background:white;
+
+    border-radius:50%;
+
+    opacity:.7;
+
+    animation:twinkle 3s infinite;
+
+}
+
+
+@keyframes twinkle{
+
+    50%{
+        opacity:.2;
+    }
+
+}
+
+
+
+/* 主体 */
+
+.container{
+
+    width:90%;
+
+    max-width:900px;
+
+    margin:auto;
+
+    padding:40px 0 80px;
+
+}
+
+
+
+.glass{
+
+    background:
+    rgba(255,255,255,.14);
+
+    backdrop-filter:
+    blur(18px);
+
+    border:
+    1px solid rgba(255,255,255,.2);
+
+    border-radius:30px;
+
+    padding:30px;
+
+    margin-bottom:25px;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.15);
+
+}
+
+
+
+/* 顶部 */
+
+
+.world{
+
+    letter-spacing:4px;
+
+    font-size:13px;
+
+    opacity:.75;
+
+}
+
+
+
+h1{
+
+    font-size:
+
+    clamp(45px,8vw,75px);
+
+    margin:15px 0;
+
+    font-weight:500;
+
+}
+
+
+.intro{
+
+    line-height:2;
+
+    opacity:.85;
+
+}
+
+
+
+/* 输入 */
+
+
+input,
+select,
+textarea{
+
+
+    width:100%;
+
+    padding:15px;
+
+    margin-top:12px;
+
+
+    border:none;
+
+    border-radius:16px;
+
+
+    background:
+    rgba(255,255,255,.18);
+
+
+    color:white;
+
+    font-size:16px;
+
+
+    outline:none;
+
+}
+
+
+
+option{
+
+    color:#333;
+
+}
+
+
+
+button{
+
+
+    width:100%;
+
+    padding:15px;
+
+    margin-top:15px;
+
+
+    border:none;
+
+    border-radius:20px;
+
+
+    background:#ffd77a;
+
+
+    color:#4b3555;
+
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+
+    transition:.3s;
+
+}
+
+
+button:hover{
+
+    transform:translateY(-3px);
+
+}
+
+
+
+/* 日记 */
+
+
+textarea{
+
+
+    min-height:220px;
+
+
+    line-height:1.8;
+
+    resize:none;
+
+}
+
+
+
+.diary-title{
+
+    font-size:22px;
+
+}
+
+
+
+/* 日记记录 */
+
+
+.entry{
+
+    border-bottom:
+
+    1px solid rgba(255,255,255,.2);
+
+    padding:15px 0;
+
+}
+
+
+
+.entry-date{
+
+    font-size:12px;
+
+    opacity:.65;
+
+}
+
+
+
+.entry-text{
+
+    margin-top:8px;
+
+    line-height:1.8;
+
+}
+
+
+
+/* 音乐 */
+
+
+.music-card{
+
+    text-align:center;
+
+}
+
+
+
+.album{
+
+
+    width:150px;
+
+    height:150px;
+
+
+    margin:20px auto;
+
+
+    border-radius:50%;
+
+
+    background:
+
+    linear-gradient(
+    135deg,
+    #ffd77a,
+    #79558f
+    );
+
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.25);
+
+
+}
+
+
+
+.song{
+
+    font-size:22px;
+
+}
+
+
+
+.artist{
+
+    opacity:.7;
+
+}
+
+
+
+a{
+
+    color:white;
+
+    text-decoration:none;
+
+}
+
+
+
+/* 彩蛋 */
+
+
+.quote{
+
+    font-size:18px;
+
+    line-height:2;
+
+    text-align:center;
+
+}
+
+
+
+@media(max-width:600px){
+
+    .glass{
+
+        padding:22px;
+
+    }
+
+    h1{
+
+        font-size:45px;
+
+    }
+
+}
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+<div class="container">
+
+
+<div class="glass">
+
+
+<div class="world" id="world">
+
+YOUR DUSK
+
+</div>
+
+
+<h1 id="title">
+
+Good evening.
+
+</h1>
+
+
+<p class="intro" id="intro">
+
+这里会成为你的黄昏。
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="glass">
+
+
+<h2>
+创建你的黄昏
+</h2>
+
+
+<input
+
+id="name"
+
+placeholder="你的名字">
+
+
+
+<select id="mbti">
+
+
+<option value="">
+选择你的 MBTI
+</option>
+
+
+<option>INFP</option>
+<option>INFJ</option>
+<option>INTJ</option>
+<option>INTP</option>
+
+<option>ENFP</option>
+<option>ENFJ</option>
+<option>ENTJ</option>
+<option>ENTP</option>
+
+<option>ISFP</option>
+<option>ISFJ</option>
+<option>ISTJ</option>
+<option>ISTP</option>
+
+<option>ESFP</option>
+<option>ESFJ</option>
+<option>ESTJ</option>
+<option>ESTP</option>
+
+
+</select>
+
+
+<button onclick="createDusk()">
+
+进入我的黄昏
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="glass">
+
+
+<h2 class="diary-title" id="diaryTitle">
+
+今日记录
+
+</h2>
+
+
+<textarea
+id="diaryText"
+placeholder="写下今天吧……">
+</textarea>
+
+
+
+<button onclick="saveDiary()">
+
+保存今天
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+<div class="glass music-card">
+
+
+<h2>
+
+Now Playing
+
+</h2>
+
+
+
+<div class="album"></div>
+
+
+<div class="song">
+
+Freezing
+
+</div>
+
+
+<div class="artist">
+
+Bren Joy
+
+</div>
+
+
+
+<p>
+
+<a href="https://163cn.tv/bb4NWkvC" target="_blank">
+
+打开网易云音乐
+
+</a>
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div class="glass">
+
+
+<h2>
+
+你的日记
+
+</h2>
+
+
+<div id="entries">
+
+还没有记录。
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="glass quote">
+
+
+<p id="quote">
+
+等待你的黄昏。
+
+</p>
+
+
+</div>
+
+
+
+</div>
+<script>
+
+
+/* ===== 星空 ===== */
+
+
+for(let i=0;i<80;i++){
+
+    let star=document.createElement("div");
+
+    star.className="star";
+
+    star.style.left=Math.random()*100+"%";
+
+    star.style.top=Math.random()*70+"%";
+
+    star.style.animationDelay=
+    Math.random()*3+"s";
+
+
+    document.body.appendChild(star);
+
+}
+
+
+
+
+/* ===== MBTI 世界 ===== */
+
+
+const worlds={
+
+
+INFP:{
+world:"梦境黄昏",
+diary:"写给未来的自己",
+intro:"这里藏着想象、记忆和那些没有说出口的想法。",
+quote:"你总能发现别人忽略的细节。今晚不用急着解释自己，让黄昏替你保存那些柔软的想法。",
+color:"linear-gradient(160deg,#f6cf83,#c18ac5,#62528b)"
+},
+
+
+INFJ:{
+world:"月光花园",
+diary:"今晚的感悟",
+intro:"一座安静的花园，收藏你的思考和直觉。",
+quote:"你习惯理解世界，也别忘了偶尔理解自己。你的温柔并不是负担。",
+color:"linear-gradient(160deg,#d6b5e8,#6d6098,#252343)"
+},
+
+
+INTJ:{
+world:"星际观测台",
+diary:"今晚的思考",
+intro:"这里属于观察、规划和探索。",
+quote:"计划可以暂停一晚。观察世界，也是一种收集信息。",
+color:"linear-gradient(160deg,#55558a,#34345d,#17172d)"
+},
+
+
+INTP:{
+world:"思维实验室",
+diary:"奇妙的问题",
+intro:"记录那些突然出现的想法和假设。",
+quote:"你的好奇心是一扇门，不必急着找到答案。",
+color:"linear-gradient(160deg,#8aa7c7,#5c568a,#28243d)"
+},
+
+
+ENFP:{
+world:"旅行者黄昏",
+diary:"今日发现",
+intro:"把遇见的小惊喜收藏起来。",
+quote:"你的世界总有新的入口，保持好奇，它会带你去更远的地方。",
+color:"linear-gradient(160deg,#ffd36a,#f18d6d,#a85b91)"
+},
+
+
+ENFJ:{
+world:"温暖灯塔",
+diary:"今天给予的爱",
+intro:"记录人与人之间发生的小连接。",
+quote:"你总想照亮别人，也记得为自己留一盏灯。",
+color:"linear-gradient(160deg,#ffd89b,#e79aa8,#8c6ca8)"
+},
+
+
+ENTJ:{
+world:"黄昏指挥室",
+diary:"下一步计划",
+intro:"整理目标，让未来变得清晰。",
+quote:"强大不是永远向前冲，也包括知道什么时候停下来欣赏风景。",
+color:"linear-gradient(160deg,#e5b96b,#77628c,#28243f)"
+},
+
+
+ENTP:{
+world:"灵感风暴",
+diary:"疯狂想法",
+intro:"这里欢迎所有奇妙的可能。",
+quote:"你的脑海永远有新的火花，不必害怕未知。",
+color:"linear-gradient(160deg,#ffcf70,#d76b9a,#5e4b8b)"
+},
+
+
+ISFP:{
+world:"艺术家的窗边",
+diary:"今日喜欢",
+intro:"记录那些让你心动的小瞬间。",
+quote:"美好的事情不一定宏大，有时候只是夕阳落下时的一阵风。",
+color:"linear-gradient(160deg,#ffe1a8,#e5a6a6,#80689c)"
+},
+
+
+ISFJ:{
+world:"旧相册黄昏",
+diary:"今天的收藏",
+intro:"保存生活里温暖而具体的小事。",
+quote:"你认真对待每一个细节，而那些细节正在组成你的故事。",
+color:"linear-gradient(160deg,#ffe3a3,#d7a078,#79638f)"
+},
+
+
+ISTJ:{
+world:"时间档案馆",
+diary:"今日记录",
+intro:"把发生过的一切认真保存。",
+quote:"稳定也是一种力量。你走过的每一步，都算数。",
+color:"linear-gradient(160deg,#d9b36c,#85735e,#51465d)"
+},
+
+
+ISTP:{
+world:"机械黄昏",
+diary:"今日实验",
+intro:"记录尝试、发现和新的可能。",
+quote:"你喜欢亲手探索世界，答案往往藏在行动之后。",
+color:"linear-gradient(160deg,#e0bb7a,#75819b,#303447)"
+},
+
+
+ESFP:{
+world:"舞台夕阳",
+diary:"今天的快乐",
+intro:"收集快乐和闪闪发光的瞬间。",
+quote:"生活不是等待发生的事情，而是你创造出来的体验。",
+color:"linear-gradient(160deg,#ffd35e,#ff9275,#c96b9e)"
+},
+
+
+ESFJ:{
+world:"花园聚会",
+diary:"今天的相遇",
+intro:"记录人与人之间的温暖。",
+quote:"你的存在本身就能让很多地方变得柔软。",
+color:"linear-gradient(160deg,#ffdca8,#ef9fa9,#9173a8)"
+},
+
+
+ESTP:{
+world:"冒险黄昏",
+diary:"今日挑战",
+intro:"这里记录勇气和新的尝试。",
+quote:"世界很大，不如亲自去看看。",
+color:"linear-gradient(160deg,#ffcf65,#ed7d67,#79558d)"
+},
+
+
+ESTJ:{
+world:"落日办公室",
+diary:"今日完成",
+intro:"整理成果，也规划未来。",
+quote:"努力过的地方，都会留下痕迹。",
+color:"linear-gradient(160deg,#e7bd72,#88715d,#48405c)"
+}
+
+
+};
+
+
+
+
+
+/* ===== 创建黄昏 ===== */
+
+
+function createDusk(){
+
+
+let name=
+document.getElementById("name").value
+||
+"旅人";
+
+
+let mbti=
+document.getElementById("mbti").value;
+
+
+
+if(!worlds[mbti]){
+
+alert("请选择你的 MBTI");
+
+return;
+
+}
+
+
+
+let data=worlds[mbti];
+
+
+
+document.body.style.background=
+data.color;
+
+
+document.getElementById("world").innerHTML=
+data.world;
+
+
+document.getElementById("title").innerHTML=
+"Good evening, "+name+".";
+
+
+document.getElementById("intro").innerHTML=
+data.intro;
+
+
+document.getElementById("diaryTitle").innerHTML=
+data.diary;
+
+
+document.getElementById("quote").innerHTML=
+data.quote;
+
+
+localStorage.setItem(
+"duskProfile",
+JSON.stringify({
+name:name,
+mbti:mbti
+})
+);
+
+
+}
+
+
+
+
+
+/* ===== 日记 ===== */
+
+
+function saveDiary(){
+
+
+let text=
+document.getElementById("diaryText").value;
+
+
+
+if(!text)return;
+
+
+
+let list=
+JSON.parse(
+localStorage.getItem("diaries")
+||
+"[]"
+);
+
+
+
+list.unshift({
+
+date:
+new Date().toLocaleString(),
+
+text:text
+
+});
+
+
+
+localStorage.setItem(
+"diaries",
+JSON.stringify(list)
+);
+
+
+
+document.getElementById("diaryText").value="";
+
+
+showDiary();
+
+
+}
+
+
+
+
+
+function showDiary(){
+
+
+let box=
+document.getElementById("entries");
+
+
+let list=
+JSON.parse(
+localStorage.getItem("diaries")
+||
+"[]"
+);
+
+
+
+if(list.length===0){
+
+box.innerHTML="还没有记录。";
+
+return;
+
+}
+
+
+
+box.innerHTML=
+list.map(item=>`
+
+<div class="entry">
+
+<div class="entry-date">
+
+${item.date}
+
+</div>
+
+
+<div class="entry-text">
+
+${item.text}
+
+</div>
+
+
+</div>
+
+`).join("");
+
+}
+
+
+
+showDiary();
+
+
+
+
+</script>
+
+
+</body>
+
+</html>
